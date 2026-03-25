@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9ecf, #ffd6eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4d88;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Popup card */
+.card {
+    background: white;
+    width: 320px;
+    height: 380px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 25px;
+    text-align: center;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#text {
+    text-align: left;
+    height: 230px;
+    white-space: pre-line;
+    color: #ff4d88;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h3>For You 💗</h3>
+    <div id="text"></div>
+    <button onclick="startTyping()">Open Letter</button>
+</div>
+
+<script>
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+let message = `Hi...
+
+I don't know how to say this in person,
+so I made this instead.
+
+I just want you to know...
+
+I like you.
+I really do.
+
+You make me smile,
+and you make my days better.
+
+So yeah...
+I just wanted to tell you that. 💗`;
+
+let i = 0;
+
+function startTyping() {
+    let speed = 40;
+    function type() {
+        if (i < message.length) {
+            document.getElementById("text").innerHTML += message.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>
